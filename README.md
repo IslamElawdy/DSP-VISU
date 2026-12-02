@@ -38,7 +38,7 @@ Die Modelle dienen der Veranschaulichung und sind keine validierten industrielle
 
 ## Interface and mathematical notation
 
-The Windows XP-inspired interface uses classic blue title bars and beveled controls, with pure white or pure black reading surfaces. The sun/moon button switches themes and saves the choice locally. The 66 mathematical models use 205 native MathML display equations, with structured fractions, roots, powers, subscripts and summation limits. Common expressions in derivations also use inline MathML. No remote fonts or math-rendering services are required; a current MathML-capable browser is recommended.
+The Windows XP-inspired interface uses nature-inspired forest-green title bars, sage accents and beveled controls, with pure white or pure black reading surfaces. Plot series use distinct forest-green, terracotta and ochre tones. The sun/moon button switches themes and saves the choice locally. The 66 mathematical models use 205 native MathML display equations, with structured fractions, roots, powers, subscripts and summation limits. Common expressions in derivations also use inline MathML. No remote fonts or math-rendering services are required; a current MathML-capable browser is recommended.
 
 ## Integrated DSP case study
 
