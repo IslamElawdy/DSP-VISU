@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="DSP-VISU — interactive digital signal processing learning laboratory in English, German and Arabic. Explore sampling, Fourier transforms, filters and more."><meta name="theme-color" content="#142642"><title>DSP-VISU | Interactive Digital Signal Processing</title><link rel="icon" href="icon.svg" type="image/svg+xml"><style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--panel:#fff;--ink:#17243a;--muted:#58677b;--line:#dce3ed;--blue:#245dcc;--red:#c34246;--green:#008673}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}header{background:#142642;color:#fff;padding:22px max(20px,4vw)}header h1{margin:0;font-size:26px}header p{margin:4px 0;color:#d4dfef}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1600px;margin:auto}nav{padding:18px 12px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}nav button{display:block;width:100%;text-align:left;background:none;color:var(--ink);border:0;border-radius:8px;padding:10px;cursor:pointer;font:inherit;font-size:14px}nav button[aria-current=true]{background:var(--blue);color:white}main{min-width:0;padding:24px;max-width:1200px}h2{font-size:clamp(22px,3vw,30px);margin:0}h3{margin:0 0 8px}p{margin:8px 0 14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}.control label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;gap:8px}input[type=range],select{width:100%;accent-color:var(--blue)}select,button.reset{padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}button.reset{cursor:pointer}canvas{display:block;width:100%;height:280px}.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:14px}.plot{min-width:0;margin:0}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.legend span:before{content:"";display:inline-block;width:12px;height:4px;background:var(--c);margin-right:5px;vertical-align:middle}.formula{font:16px/1.8 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:12px;border-radius:8px}.result{border-left:3px solid var(--blue);padding-left:12px;font-weight:600}.small{font-size:13px;color:var(--muted)}:focus-visible{outline:3px solid #e29b24;outline-offset:3px}@media(max-width:760px){.layout{display:block}nav{position:static;display:flex;overflow:auto;max-height:none;gap:4px}nav button{width:auto;min-width:150px}main{padding:12px}}@media(prefers-color-scheme:dark){:root{--bg:#101722;--panel:#182333;--ink:#e7edf7;--muted:#a8b7cc;--line:#34435a;--blue:#81aaff;--red:#ff8188;--green:#48d6b7}nav button[aria-current=true]{color:#10213a}}
+body{min-height:100vh;display:flex;flex-direction:column}.layout{flex:1;width:100%}nav details{margin:0 0 7px;border-bottom:1px solid var(--line);padding-bottom:5px}nav summary{font-size:13px;font-weight:650;cursor:pointer;padding:7px 4px}nav button[hidden],nav details[hidden]{display:none}nav button{padding:7px 9px;margin:2px 0;font-size:13px}#search{width:100%;margin-bottom:12px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}#steps{padding-left:24px}#steps li{padding:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:auto;padding:16px max(16px,4vw);text-align:right;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}footer a{color:inherit;text-decoration:none}footer a:hover{text-decoration:underline}@media(max-width:760px){nav{display:block;max-height:270px;overflow:auto}nav button{width:100%}nav details{margin-bottom:3px}}
+:root{--accent:#245dcc}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}.brand svg{flex:none}
+header h1{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em}
+header p{font-size:14px;max-width:650px}
+header select{min-width:120px;background:#203653;color:white;border:1px solid #536a8a}
+header label{font-size:12px;color:#d4dfef;display:block;margin-bottom:4px}
+.layout{grid-template-columns:290px minmax(0,1fr)}
+main{width:100%;margin-inline:auto}
+nav button{text-align:start}
+nav summary{font-size:14px}
+nav button[aria-current=true]{font-weight:600}
+.panel{box-shadow:0 2px 6px #00000005}
+#steps li{padding-block:8px}
+#steps{padding-inline-start:24px;padding-inline-end:0}
+.result{border-left:0;border-inline-start:3px solid var(--blue);padding-inline-start:12px}
+.formula,canvas{direction:ltr}
+html[dir=rtl] .formula{text-align:left}
+html[dir=rtl] body{font-family:Tahoma,Arial,system-ui,sans-serif}
+footer{direction:ltr;text-align:right}
+#credit{font-size:12px;margin:6px 0;color:var(--muted)}
+#navtoggle{display:none}
+#mobilelesson{display:none}
+#status{font-size:12px;color:var(--muted);margin:8px 0}
+#lang{min-height:40px}
+@media(max-width:760px){.layout{display:block}header{padding:16px}header p{font-size:12px}nav{max-height:none;padding:10px 12px}#groups{max-height:300px;overflow:auto}#navtoggle{display:block;width:100%;text-align:start;font-weight:650;min-height:44px}#navcontent[hidden]{display:none}#mobilelesson{display:block;font-size:12px;color:var(--muted);margin:8px 0}main{padding:12px}canvas{height:280px}.panel{padding:14px}.control input[type=range]{min-height:35px}}
+</style></head>
+<body><header><div class="brand"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#263e60"/><path d="M5 24H43" stroke="#6984a6"/><path d="M5 24Q10 3 15 24T25 24T35 24T43 24" fill="none" stroke="#93c5fd" stroke-width="2.5"/><g fill="#e2efff"><circle cx="10" cy="14" r="2"/><circle cx="20" cy="34" r="2"/><circle cx="30" cy="14" r="2"/><circle cx="40" cy="34" r="2"/></g></svg><div><h1>DSP-VISU</h1><p id="subtitle"></p></div></div><div><label id="langlabel" for="lang">Language</label><select id="lang"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="ar" lang="ar">العربية</option></select></div></header>
+<div class="layout"><nav id="nav" aria-label="Learning modules"><button class="reset" id="navtoggle" aria-expanded="false" aria-controls="navcontent"></button><div id="navcontent"><input id="search" type="search" autocomplete="off"><p id="status" aria-live="polite"></p><div id="groups"></div></div></nav><main><p id="chapter" class="small"></p><h2 id="title"></h2><p id="intro"></p><section class="panel"><h3 id="parameters"></h3><div class="controls" id="controls"></div><button class="reset" id="reset" style="margin-top:14px"></button></section><div class="plots" id="plots"></div><section class="panel"><h3 id="modeltitle"></h3><div id="formula" class="formula"></div><p id="result" class="result" aria-live="polite"></p><h3 id="derivation"></h3><ol id="steps"></ol><h3 id="experimenttitle"></h3><p id="experiment"></p></section><section class="panel small" id="about"></section></main></div>
+<footer><p id="credit"></p>Islam Elawdy &nbsp;·&nbsp; <a href="https://github.com/IslamElawdy/DSP-VISU" target="_blank" rel="noopener noreferrer">GitHub / DSP-VISU</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/islam-elawdy" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
+<noscript>JavaScript is required to run the interactive simulations.</noscript>
+<script src="dsp-core.js"></script>
+<script src="lessons-basics.js"></script>
+<script src="lessons-advanced.js"></script>
+<script src="lessons-special.js"></script>
+<script src="locales-a.js"></script>
+<script src="locales-b.js"></script>
+<script src="locales-labels.js"></script>
+<script src="app.js"></script>
+</body></html>
