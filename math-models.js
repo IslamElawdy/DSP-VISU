@@ -222,14 +222,14 @@ const formulaModels=[
     "H[m]=\\frac{x[2m]−x[2m+1]}{\\sqrt{2}}"
   ],
   [
-    "X[k]=E[k]+W_N^k O[k]",
+    "X[k]=E[k]+W_N^k O[k],0≤k<N/2",
     "X[k+N/2]=E[k]−W_N^k O[k]",
     "W_N=e^{−j2π/N}"
   ],
   [
     "\\operatorname{DIT}:(a+Wb,a−Wb)",
     "\\operatorname{DIF}:(a+b,(a−b)W)",
-    "W=e^{−j2πj/L}"
+    "W=e^{−j2πq/L}"
   ],
   [
     "Y[m]=X[m]H[m]",
@@ -243,7 +243,7 @@ const formulaModels=[
   [
     "\\hat{μ}=\\frac{1}{N}\\sum_k x[k]",
     "\\hat{σ}^2=\\frac{1}{N}\\sum_k(x[k]−\\hat{μ})^2",
-    "\\hat{F}(x)=\\frac{1}{N}\\sum_k\\mathbf{1}_{x[k]≤x}"
+    "\\hat{F}(x)=\\frac{1}{N}\\sum_{k=0}^{N−1}\\mathbf{1}_{x[k]≤x}"
   ],
   [
     "\\hat{φ}_{yy}[κ]=\\frac{1}{N−|κ|}\\sum_k y[k]y[k−κ]",
