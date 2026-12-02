@@ -8,7 +8,7 @@ function analysisDiagram(container,module,p,lang){
  const note=msg=>{let p=document.createElement("p");p.className="small";p.textContent=msg;container.append(p)};
  if(module.diagram==="zsurface"){
   const s=svg(600,340,t("Betragsfläche der rationalen Funktion H(z)","Magnitude surface of rational H(z)","سطح مقدار الدالة الكسرية H(z)"));
-  const z=(x,y)=>Math.min(6,Math.hypot(x,y)/Math.max(1e-10,Math.hypot(x-p.a,y))),proj=(x,y,h)=>[300+110*(x-y),252+37*(x+y)-31*h];
+  const z=(x,y)=>Math.min(6,Math.hypot(x,y)/Math.max(1e-10,Math.hypot(x-p.a,y))),proj=(x,y,h)=>[300+81*(x-y),240+25*(x+y)-29*h];
   const wire=(points,color,width,opacity)=>s("polyline",{points:points.map(v=>v.join(",")).join(" "),fill:"none",stroke:color,"stroke-width":width,opacity});
   for(let i=0;i<=24;i++){let c=-1.7+3.4*i/24;
    wire(range(65,j=>{let u=-1.7+3.4*j/64;return proj(c,u,z(c,u))}),"var(--blue)",.8,.7);
@@ -16,7 +16,7 @@ function analysisDiagram(container,module,p,lang){
   }
   wire([proj(-1.7,0,0),proj(1.7,0,0)],"currentColor",1.4,1);wire([proj(0,-1.7,0),proj(0,1.7,0)],"currentColor",1.4,1);wire([proj(0,0,0),proj(0,0,6)],"currentColor",1.4,1);
   wire(range(241,k=>{let a=tau*k/240,x=p.r*cos(a),y=p.r*sin(a);return proj(x,y,z(x,y))}),"var(--red)",2.5,1);
-  const text=(x,y,v)=>s("text",{x,y,"font-size":13,fill:"currentColor"},v);text(489,315,"Re(z)");text(47,315,"Im(z)");text(309,63,"|H(z)|");text(15,18,t("Betrag bei 6 begrenzt","Magnitude clipped at 6","المقدار محدود عند 6"));
+  const text=(x,y,v)=>s("text",{x,y,"font-size":13,fill:"currentColor"},v);text(449,298,"Re(z)");text(80,298,"Im(z)");text(309,63,"|H(z)|");text(15,18,t("Betrag bei 6 begrenzt","Magnitude clipped at 6","المقدار محدود عند 6"));
   const q=svg(340,340,t("Pole, Nullstellen und Konvergenzgebiet","Poles, zeros and region of convergence","الأقطاب والأصفار ومنطقة التقارب"));
   let sc=87,c=170,pt=(x,y)=>[c+x*sc,c-y*sc];
   q("rect",{x:12,y:12,width:316,height:316,fill:"var(--panel)",stroke:"var(--line)"});
