@@ -26,7 +26,7 @@ function parseMath(source){
   let name=m[0];i+=name.length;
   if(name==="frac")return mathElement("mfrac",group(),group());
   if(name==="sqrt")return mathElement("msqrt",group());
-  if(name==="hat"){let n=mathElement("mover",group(),op("^"));n.setAttribute("accent","true");return n}
+  if(name==="hat"||name==="bar"){let n=mathElement("mover",group(),op(name==="bar"?"¯":"^"));n.setAttribute("accent","true");return n}
   if(name==="operatorname"||name==="mathbf"){
    skip();if(source[i++]!=="{")throw Error("Expected text group");
    let end=source.indexOf("}",i);if(end<0)throw Error("Unclosed text");
