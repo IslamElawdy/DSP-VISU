@@ -36,6 +36,10 @@ Die Modelle dienen der Veranschaulichung und sind keine validierten industrielle
 
 النماذج لأغراض التعلم والتوضيح وليست أدوات قياس أو تصميم هندسي معتمدة.
 
+## Interface and mathematical notation
+
+The Windows XP-inspired interface uses classic blue title bars and beveled controls, with pure white or pure black reading surfaces. The sun/moon button switches themes and saves the choice locally. The 57 mathematical models use 145 native MathML display equations, with structured fractions, roots, powers, subscripts and summation limits. Common expressions in derivations also use inline MathML. No remote fonts or math-rendering services are required; a current MathML-capable browser is recommended.
+
 ## Architecture
 
 Static HTML, CSS and JavaScript with Canvas visualizations. The calculation engine is independent of the selected language. Localized content is included in the repository. No analytics, external CDN, or translation API.
@@ -47,6 +51,9 @@ Static HTML, CSS and JavaScript with Canvas visualizations. The calculation engi
 | `dsp-core.js` | DSP primitives and original models |
 | `lessons-*.js` | Simulation modules |
 | `locales-*.js` | Localized educational content and labels |
+| `xp-theme.css` | Responsive retro window styling and two themes |
+| `math-models.js` | Explicit equation definitions for 57 modules |
+| `math-render.js` | Native MathML rendering |
 
 ## Deployment
 
@@ -54,7 +61,7 @@ In repository Settings → Pages, select **Deploy from a branch → main → / (
 
 ## Quality and limitations
 
-57 modules are available in all three languages. The calculation engine passed 387 default and individually varied parameter checks. These are not exhaustive mathematical, browser, mobile-device or translation reviews.
+57 modules are available in all three languages. The calculation engine passed 387 default and individually varied parameter checks. The MathML parser was checked for all 145 display equations and 39 common inline expressions. A simulated DOM test exercised all 57 modules in each language (171 combinations), including the theme switch and preservation of parameters. These are not exhaustive mathematical, browser, mobile-device or translation reviews; visual testing on physical phones remains outstanding.
 
 ## Acknowledgment
 
