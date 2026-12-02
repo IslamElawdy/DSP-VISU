@@ -34,7 +34,7 @@ function parseMath(source){
   }
   if(name==="sum"||name==="int"){let n=op(name==="sum"?"∑":"∫");n.setAttribute("largeop","true");return n}
   if(name==="lim"){let n=op("lim");n.setAttribute("movablelimits","true");return n}
-  if(["sin","cos","tan","exp","ln","log","min","max","mod"].includes(name))return normal(name);
+  if(["sin","cos","tan","exp","ln","log","min","max","mod","bmod"].includes(name))return normal(name==="bmod"?"mod":name);
   throw Error("Unsupported command "+name);
  }
  function atom(){
