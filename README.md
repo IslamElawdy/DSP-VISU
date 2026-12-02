@@ -38,15 +38,27 @@ Die Modelle dienen der Veranschaulichung und sind keine validierten industrielle
 
 ## Interface and mathematical notation
 
-The Windows XP-inspired interface uses classic blue title bars and beveled controls, with pure white or pure black reading surfaces. The sun/moon button switches themes and saves the choice locally. The 66 mathematical models use 169 native MathML display equations, with structured fractions, roots, powers, subscripts and summation limits. Common expressions in derivations also use inline MathML. No remote fonts or math-rendering services are required; a current MathML-capable browser is recommended.
+The Windows XP-inspired interface uses classic blue title bars and beveled controls, with pure white or pure black reading surfaces. The sun/moon button switches themes and saves the choice locally. The 66 mathematical models use 205 native MathML display equations, with structured fractions, roots, powers, subscripts and summation limits. Common expressions in derivations also use inline MathML. No remote fonts or math-rendering services are required; a current MathML-capable browser is recommended.
 
-## Connected learning and additional visualizations
+## Integrated DSP case study
 
-The final **Connected DSP overview** links all twelve chapters and the complex-calculus appendix. A shared experiment follows a two-tone analog input through optional ideal anti-aliasing, sampling, midrise quantization, periodic steady-state FIR filtering, FFT spectra, decimation and zero-order hold. Change the sample rate, bit depth, interference, filter length or decimation factor to see the related plots update together. The moving-average filter is not a guaranteed anti-aliasing filter for the decimation stage.
+The final **DSP case study: from signal to solution** replaces the previous topic-map overview. It follows one sensor signal (3 Hz desired oscillation, adjustable interfering tone, and reproducible digital noise) through all twelve chapters in course order and the complex-calculus appendix. Shared controls govern 30 diagrams and 41 display equations within this case study.
 
-Additional laboratories include periodization and DFT spectral lines, a coefficient-linked canonical first-order block diagram, the four linear-phase FIR types, Hilbert and band filters, polyphase decimation, overlap-add convolution, a projected z-plane magnitude surface with ROC and circular slice, FFT butterfly dependencies, and a linked autocorrelation/PSD experiment.
+1. Signal superposition and mean power
+2. Analog Fourier spectrum and finite observation window
+3. Anti-aliasing, sampling, quantization and zero-order hold
+4. LTI convolution of the periodic measurement record
+5. Continuous DTFT and system frequency response
+6. DFT samples and the convolution/product identity
+7. z-transform, poles, zeros and region of convergence
+8. Recursive realization and comparison with convolution
+9. Windowed linear-phase FIR design for the same measurement
+10. Decimation, hold and periodic trigonometric reconstruction
+11. FFT verification and output spectrum
+12. Noise, autocorrelation and theoretical power spectral density
+13. Wirtinger gradient optimization of the desired-tone coefficient
 
-The topic map connects the mathematical representations, not just the serial signal chain. It is not an exhaustive implementation of all DSP algorithms: further topics such as arbitrary-order editable block diagrams, multistage filter banks, advanced adaptive filtering, fixed-point implementation and generalized FFT variants remain possible extensions.
+The IIR serves as a reference system; the designed FIR replaces it for the subsequent signal recovery rather than being cascaded with it. Deterministic calculations use periodic steady state, while theoretical white-noise ensemble quantities are kept separate from estimates based on a finite realization. A finite FIR does not guarantee complete alias rejection. The case study uses chapter order, not an artificial serial chain of mathematical transforms.
 
 ## Architecture
 
@@ -63,7 +75,8 @@ Static HTML, CSS and JavaScript with Canvas visualizations. The calculation engi
 | `math-models.js` | Explicit equation definitions for 66 modules |
 | `math-render.js` | Native MathML rendering |
 | `lessons-connected.js`, `lessons-analysis.js` | Additional simulations and connected overview |
-| `connected-diagrams.js`, `analysis-diagrams.js` | Interactive system diagrams and topic map |
+| `connected-diagrams.js`, `analysis-diagrams.js` | Interactive system diagrams |
+| `case-study.js` | Ordered, shared-signal case study |
 
 ## Deployment
 
@@ -71,7 +84,7 @@ In repository Settings → Pages, select **Deploy from a branch → main → / (
 
 ## Quality and limitations
 
-66 modules are available in all three languages. The calculation engine passed 453 default and individually varied parameter checks. The MathML parser was checked for all 169 display equations and 39 common inline expressions. A simulated DOM test exercised all 66 modules in each language (198 combinations), including the overview links and parameter preservation on theme changes. These are not exhaustive mathematical, browser, mobile-device or translation reviews; visual testing on physical phones remains outstanding.
+66 modules are available in all three languages. The earlier calculation engine passed 453 default and individually varied parameter checks before the overview redesign. The replacement case study passed 67 default, boundary and combined parameter configurations; the maximum differences in tested DFT/FFT, convolution/recursion, spectral product and reconstruction identities were below 1.3e-12. The MathML parser was checked for all 205 display equations and 39 common inline expressions. The previous version was exercised in a simulated DOM across all 198 module-language combinations. The redesigned case study was subsequently exercised in German, English and Arabic, including all 30 plots and theme preservation. These are not exhaustive mathematical, browser, mobile-device or translation reviews; visual testing on physical phones remains outstanding.
 
 ## Acknowledgment
 
