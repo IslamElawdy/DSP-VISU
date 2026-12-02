@@ -1583,5 +1583,45 @@ const labels={
   "für": {
     "en": "for",
     "ar": "لـ"
+  },
+  "Für": {
+    "en": "For",
+    "ar": "لـ"
+  },
+  "Anteil": {
+    "en": "fraction of",
+    "ar": "نسبة"
+  },
+  "Aliasing": {
+    "en": "Aliasing",
+    "ar": "تراكب طيفي"
+  },
+  "Re": {
+    "en": "Re",
+    "ar": "Re"
+  },
+  "Im": {
+    "en": "Im",
+    "ar": "Im"
+  },
+  "Re/Im": {
+    "en": "Re/Im",
+    "ar": "حقيقي/تخيلي"
+  },
+  "Hann": {
+    "en": "Hann",
+    "ar": "هان"
+  },
+  "Blackman": {
+    "en": "Blackman",
+    "ar": "بلاكمان"
+  },
+  "Butterworth": {
+    "en": "Butterworth",
+    "ar": "باتروورث"
+  },
+  "Prony": {
+    "en": "Prony",
+    "ar": "بروني"
   }
 };
