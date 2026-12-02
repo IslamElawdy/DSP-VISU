@@ -1679,5 +1679,9 @@ const labels={
   "Hilbert": {
     "en": "Hilbert",
     "ar": "هيلبرت"
+  },
+  "Kreisförmiger Schnitt": {
+    "en": "Circular slice",
+    "ar": "المقطع الدائري"
   }
 };
