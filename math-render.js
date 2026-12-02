@@ -73,6 +73,7 @@ const mathNotes={
  32:{de:"Übertragungsfunktion bei Nullanfangsbedingungen.",en:"Transfer function with zero initial conditions.",ar:"دالة التحويل عند شروط ابتدائية صفرية."},
  37:{de:"FIR-Tiefpass, IIR-Notch und normierter Butterworth-Prototyp.",en:"FIR lowpass, IIR notch and normalized Butterworth prototype.",ar:"مرشح FIR منخفض، ومرشح حز IIR، ونموذج باتروورث المطبّع."},
  41:{de:"Impulsinvariante Variante mit auf eins normiertem Gleichspannungsgewinn.",en:"Impulse-invariant variant with unity DC gain.",ar:"نسخة ثبات النبضة بكسب مستمر مطبّع إلى واحد."},
+ 50:{de:"j ist die imaginäre Einheit; q ist der Butterfly-Index innerhalb einer Stufe mit Blocklänge L.",en:"j is the imaginary unit; q is the butterfly index within a stage of block length L.",ar:"j هي الوحدة التخيلية وq فهرس الفراشة ضمن مرحلة طول كتلتها L."},
  52:{de:"Gleichverteilte Phase und unabhängiges mittelwertfreies weißes Rauschen.",en:"Uniform phase and independent zero-mean white noise.",ar:"طور منتظم وضوضاء بيضاء مستقلة صفرية المتوسط."},
  54:{de:"Die Summe verwendet nur gültige Stichprobenpaare.",en:"The sum uses only valid sample pairs.",ar:"يستخدم المجموع أزواج العينات الصالحة فقط."}
 };
