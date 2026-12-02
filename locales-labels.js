@@ -1623,5 +1623,61 @@ const labels={
   "Prony": {
     "en": "Prony",
     "ar": "بروني"
+  },
+  "Periodisierung": {
+    "en": "Periodization",
+    "ar": "التمديد الدوري"
+  },
+  "Störfrequenz [Hz]": {
+    "en": "Interference frequency [Hz]",
+    "ar": "تردد التشويش [Hz]"
+  },
+  "Störamplitude": {
+    "en": "Interference amplitude",
+    "ar": "سعة التشويش"
+  },
+  "Quantisierung und Filterung": {
+    "en": "Quantization and filtering",
+    "ar": "التكميم والترشيح"
+  },
+  "Spektrum vor und nach Filterung": {
+    "en": "Spectrum before and after filtering",
+    "ar": "الطيف قبل الترشيح وبعده"
+  },
+  "Dezimation und Halten": {
+    "en": "Decimation and hold",
+    "ar": "الخفض والحفظ"
+  },
+  "Ausgangsspektrum": {
+    "en": "Output spectrum",
+    "ar": "طيف المخرج"
+  },
+  "Bandpass": {
+    "en": "Bandpass",
+    "ar": "تمرير النطاق"
+  },
+  "Bandstop": {
+    "en": "Bandstop",
+    "ar": "إيقاف النطاق"
+  },
+  "Blocklänge": {
+    "en": "Block length",
+    "ar": "طول الكتلة"
+  },
+  "Teilergebnisse": {
+    "en": "Partial results",
+    "ar": "النتائج الجزئية"
+  },
+  "Anti-Aliasing": {
+    "en": "Anti-aliasing",
+    "ar": "منع التراكب"
+  },
+  "Polyphase": {
+    "en": "Polyphase",
+    "ar": "متعدد الأطوار"
+  },
+  "Hilbert": {
+    "en": "Hilbert",
+    "ar": "هيلبرت"
   }
 };
