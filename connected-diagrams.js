@@ -5,6 +5,7 @@ function connectedDiagrams(container,module,values,lang,openChapter){
  const el=(name,txt,cls)=>{let n=document.createElement(name);if(txt)n.textContent=txt;if(cls)n.className=cls;return n};
  const heading=el("h3",t("Systemstruktur und Zusammenhänge","System structure and relationships","بنية النظام والعلاقات"));container.append(heading);
  function flow(items){let f=el("div",null,"dsp-flow");f.dir="ltr";items.forEach((v,i)=>{if(i)f.append(el("span","→","flow-arrow"));let b=el("div",null,"flow-node");b.append(el("strong",v[0]),el("small",v[1]));f.append(b)});container.append(f)}
+ if(module.diagram==="zsurface"||module.diagram==="butterfly"){analysisDiagram(container,module,values,lang);return}
  if(module.diagram==="direct"){
  const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");
  svg.setAttribute("viewBox","0 0 640 265");svg.setAttribute("role","img");svg.setAttribute("aria-label",t("Transponierte Direktform mit Rückkopplung","Transposed direct form with feedback","البنية المنقولة مع التغذية الراجعة"));svg.setAttribute("class","dsp-diagram");
