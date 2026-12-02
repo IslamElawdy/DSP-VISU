@@ -1683,5 +1683,17 @@ const labels={
   "Kreisförmiger Schnitt": {
     "en": "Circular slice",
     "ar": "المقطع الدائري"
+  },
+  "Gewünschte Grenzfrequenz [Hz]": {
+    "en": "Requested cutoff [Hz]",
+    "ar": "تردد القطع المطلوب [Hz]"
+  },
+  "FIR-Halbordnung D": {
+    "en": "FIR half-order D",
+    "ar": "نصف رتبة FIR D"
+  },
+  "Amplitude [V]": {
+    "en": "Amplitude [V]",
+    "ar": "السعة [V]"
   }
 };
