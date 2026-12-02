@@ -9,7 +9,7 @@ ar:{subtitle:"مختبر تفاعلي لمعالجة الإشارات الرقم
 const $=id=>document.getElementById(id);
 let lang="en",active=0,values={},plots=[];
 try{let saved=localStorage.getItem("dsp-visu-language");if(UI[saved])lang=saved;else{let l=(navigator.language||"en").slice(0,2);if(UI[l])lang=l}}catch{}
-const esc=s=>s.replace(/[.*+?^$|[\]\\]/g,"\\$&");
+const esc=s=>Array.from(s,ch=>"\\^$.*+?()[]{}|".includes(ch)?"\\"+ch:ch).join("");
 const phraseKeys=Object.keys(labels).sort((a,b)=>b.length-a.length);
 const phrases=new RegExp(phraseKeys.map(k=>(/^\p{L}/u.test(k)?"(?<![\\p{L}])":"")+esc(k)+(/\p{L}$/u.test(k)?"(?![\\p{L}])":"")).join("|"),"gu");
 function phrase(s,l=lang){return l==="de"?s:s.replace(phrases,k=>labels[k]?.[l]??k)}
