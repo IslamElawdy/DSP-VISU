@@ -88,7 +88,7 @@ function renderCaseStudy(container,p,l,draw){
  guide.append(e("p",t("Alle Diagramme reagieren auf dieselben Regler. Die Messfolge umfasst eine Sekunde; für deterministische Systemberechnungen wird sie periodisch fortgesetzt. Statistische Ensemblewerte werden ausdrücklich getrennt behandelt. Die Kapitel sind Lernschritte, nicht zwingend serielle Systemblöcke.","All plots respond to the same controls. The one-second record is periodically extended for deterministic system calculations; statistical ensemble values are treated separately. The chapters are learning steps, not necessarily serial system blocks.","تستجيب جميع الرسوم للمعاملات نفسها. يُمدّد سجل الثانية دورياً للحسابات الحتمية؛ تُعالج قيم المجموعة الإحصائية منفصلة. الفصول خطوات تعلم وليست بالضرورة كتل نظام متسلسلة.")));
  let jump=e("div",null,"case-jump");
  sections.forEach(s=>{let b=e("button",(s.ch===13?"A":s.ch)+". "+UI[l].chapters[s.ch-1],"reset");b.type="button";b.addEventListener("click",()=>document.getElementById("case-ch-"+s.ch).scrollIntoView({block:"start"}));jump.append(b)});guide.append(jump);container.append(guide);
- const colors=["var(--blue)","var(--red)","var(--green)"],all=[];
+ const colors=["var(--plot-primary)","var(--plot-secondary)","var(--plot-tertiary)"],all=[];
  sections.forEach(s=>{
   const card=e("section",null,"panel case-chapter");card.id="case-ch-"+s.ch;
   card.append(e("h3",(s.ch===13?"A":s.ch)+". "+UI[l].chapters[s.ch-1]),e("h4",s.title),e("p",s.why));

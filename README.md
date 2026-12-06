@@ -4,7 +4,7 @@
 
 Explore digital signal processing through 66 interactive learning modules with live plots, adjustable parameters, mathematical derivations and practical experiments.
 
-**[Open DSP-VISU](https://islamelawdy.github.io/DSP-VISU/)** (available once GitHub Pages is enabled).
+**[Open DSP-VISU](https://islamelawdy.github.io/DSP-VISU/)**
 
 ## English
 
@@ -38,7 +38,9 @@ Die Modelle dienen der Veranschaulichung und sind keine validierten industrielle
 
 ## Interface and mathematical notation
 
-The Windows XP-inspired interface uses nature-inspired forest-green title bars, sage accents and beveled controls, with pure white or pure black reading surfaces. Plot series use distinct forest-green, terracotta and ochre tones. The sun/moon button switches themes and saves the choice locally. The 66 mathematical models use 205 native MathML display equations, with structured fractions, roots, powers, subscripts and summation limits. Common expressions in derivations also use inline MathML. No remote fonts or math-rendering services are required; a current MathML-capable browser is recommended.
+The interface uses neutral surfaces, terracotta accents and system typography. The toolbar offers language selection and a dark mode toggle. Reading and plotting surfaces are white in the default light mode and pure black in dark mode. The browser remembers the selected language and color mode. Plot series use green, terracotta and plum, with brighter shades in dark mode.
+
+The 66 mathematical models use 205 native MathML display equations, with structured fractions, roots, powers, subscripts and summation limits. Common expressions in derivations also use inline MathML. No remote fonts or math-rendering services are required; a current MathML-capable browser is recommended.
 
 ## Integrated DSP case study
 
@@ -71,7 +73,7 @@ Static HTML, CSS and JavaScript with Canvas visualizations. The calculation engi
 | `dsp-core.js` | DSP primitives and original models |
 | `lessons-*.js` | Simulation modules |
 | `locales-*.js` | Localized educational content and labels |
-| `xp-theme.css` | Responsive retro window styling and two themes |
+| `styles.css` | Responsive interface styling in light and dark modes |
 | `math-models.js` | Explicit equation definitions for 66 modules |
 | `math-render.js` | Native MathML rendering |
 | `lessons-connected.js`, `lessons-analysis.js` | Additional simulations and connected overview |
