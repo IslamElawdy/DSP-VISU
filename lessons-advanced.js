@@ -4,7 +4,7 @@ const C=ctl,Q=choice,S=series,G=graph,P=points,R=range;
 const st=(name,x,start=0,c=0)=>S(name,x.map((v,k)=>[k+start,v]),"stem",c);
 const g=(title,sets)=>G(title,"k","Amplitude",sets);
 const curve=(title,x,y,a,b,fn)=>G(title,x,y,[S(y,P(601,a,b,fn))],[a,b]);
-const add=(ch,section,title,intro,controls,formula,steps,experiment,run)=>modules.push({ch,section,title,intro,controls,formula,steps:steps.split("|"),experiment,run});
+const add=(ch,section,title,intro,controls,formula,steps,experiment,run)=>modules.push({ch,section,title,intro,controls,formula,steps:splitSteps(steps),experiment,run});
 function filter(b,a,x){let y=[];for(let k=0;k<x.length;k++)y[k]=(sum(b.map((v,i)=>v*(x[k-i]??0)))-sum(a.slice(1).map((v,i)=>v*(y[k-i-1]??0))))/a[0];return y}
 const impulse=(n=50)=>R(n,k=>+(k===0));
 const pz=(poles,zeros)=>{let bound=Math.max(1.3,...poles.concat(zeros).map(z=>Math.hypot(...z)*1.12));return G("Pol-Nullstellen","Re(z)","Im(z)",[S("Einheitskreis",R(361,k=>[cos(tau*k/360),sin(tau*k/360)]),"line",2),S("Pole",poles,"cross",1),S("Nullstellen",zeros,"ring")],[-bound,bound],[-bound,bound])};

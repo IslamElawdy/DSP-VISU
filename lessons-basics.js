@@ -5,7 +5,7 @@ const st=(name,x,start=0,c=0)=>S(name,x.map((v,k)=>[k+start,v]),"stem",c);
 const g=(title,sets)=>G(title,"k","Amplitude",sets);
 const dt=(x,w)=>[sum(x.map((v,k)=>v*cos(w*k))),-sum(x.map((v,k)=>v*sin(w*k)))];
 const curve=(title,x,y,a,b,fn)=>G(title,x,y,[S(y,P(601,a,b,fn))],[a,b]);
-const add=(ch,section,title,intro,controls,formula,steps,experiment,run)=>modules.push({ch,section,title,intro,controls,formula,steps:steps.split("|"),experiment,run});
+const add=(ch,section,title,intro,controls,formula,steps,experiment,run)=>modules.push({ch,section,title,intro,controls,formula,steps:splitSteps(steps),experiment,run});
 add(1,"1","Dirac und Sprungfunktion","Ein Dirac-Impuls wird durch seine Fläche charakterisiert, nicht durch einen endlichen Funktionswert.",[C("d","Pulsbreite",.02,1,.02,.2),C("s","Verschiebung",-.5,.5,.1,0)],"δ(t)=lim rect(t/Δt)/Δt; s(t)=∫₋∞ᵗδ(τ)dτ","Wähle Breite Δt und Höhe 1/Δt.|Multipliziere beide: die Fläche ist immer 1.|Integriere den Puls: zuerst 0, dann linear steigend, schließlich 1.|Im Grenzfall ergibt sich die Sprungfunktion. Diskret gilt δ[k]=s[k]−s[k−1].","Verkleinere Δt und beobachte die Höhe und Integralflanke.",p=>{
 let l=p.s-p.d/2,r=p.s+p.d/2;
 return {plots:[G("Dirac-Approximation","t","r(t)",[S("Puls",[[-1.2,0],[l,0],[l,1/p.d],[r,1/p.d],[r,0],[1.2,0]])]),curve("Integral","t","s(t)",-1.2,1.2,t=>Math.max(0,Math.min(1,(t-l)/p.d))),g("Diskrete Standardfolgen",[st("δ[k]",R(11,k=>+(k===5)),-5),st("s[k]",R(11,k=>+(k>=5)),-5,1)])],result:"Fläche = 1; Höhe = "+fmt(1/p.d)}

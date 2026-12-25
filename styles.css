@@ -185,7 +185,7 @@ button.reset:active, #theme-toggle:active { background: var(--pressed-surface); 
   padding: 30px 0 34px;
 }
 
-nav {
+#nav {
   position: sticky;
   top: 12px;
   align-self: start;
@@ -255,6 +255,26 @@ html[dir=rtl] .nav-search::after { transform: rotate(-45deg); }
 }
 
 #search::placeholder { color: var(--muted); opacity: 1; }
+
+/* The shortcut hint is only for people with a keyboard; it leaves as soon as the field is in use. */
+.nav-search kbd { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  #search:placeholder-shown:not(:focus) + kbd {
+    position: absolute;
+    inset-block-start: 9px;
+    inset-inline-end: 9px;
+    display: block;
+    min-width: 19px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--soft-surface);
+    color: var(--muted);
+    font: 11px/17px ui-monospace, monospace;
+    text-align: center;
+    pointer-events: none;
+  }
+}
 
 #groups {
   min-height: 0;
@@ -405,9 +425,13 @@ p { margin: 7px 0 13px; }
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
+  /* A long word such as "Rauschstandardabweichung" gives way, the value chip never does. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .control output {
+  flex: none;
   padding: 1px 7px;
   border: 1px solid transparent;
   border-radius: 6px;
@@ -416,7 +440,7 @@ p { margin: 7px 0 13px; }
   font: 500 12px/1.4 ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
   text-align: end;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 .control select, .control input[type=range] { width: 100%; }
@@ -482,6 +506,8 @@ canvas {
   height: 280px;
   background: var(--bg);
   direction: ltr;
+  /* A finger moving sideways reads values, moving up or down it scrolls the page. */
+  touch-action: pan-y;
 }
 
 .legend {
@@ -495,14 +521,15 @@ canvas {
   font-size: 12px;
 }
 
-.legend span::before {
-  display: inline-block;
-  width: 15px;
-  height: 3px;
-  margin-inline-end: 6px;
-  background: var(--c);
-  vertical-align: middle;
-  content: "";
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.legend svg {
+  flex: none;
+  width: 22px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
 }
 
 .formula {
@@ -547,6 +574,48 @@ math {
   font-weight: bold;
   overflow-wrap: anywhere;
 }
+
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pager a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--heading);
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.pager a:hover { border-color: var(--button-edge); background: var(--hover-surface); }
+.pager small, .pager strong { display: block; }
+.pager small { color: var(--muted); font-size: 12px; }
+.pager strong { font-weight: 650; }
+
+/* Its own column keeps "next" at the end when there is no previous module. */
+.pager-next { grid-column: 2; justify-content: end; text-align: end; }
+
+.pager-previous::before, .pager-next::after {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-inline-end: 1.5px solid var(--muted);
+  border-block-end: 1.5px solid var(--muted);
+  content: "";
+}
+
+.pager-previous::before { transform: rotate(135deg); }
+.pager-next::after { transform: rotate(-45deg); }
+html[dir=rtl] .pager-previous::before { transform: rotate(-135deg); }
+html[dir=rtl] .pager-next::after { transform: rotate(45deg); }
 
 footer {
   display: flex;
@@ -606,7 +675,7 @@ footer p { margin: 0; }
   .toolbar p { flex: 1 1 170px; font-size: 12px; }
   .toolbar-controls { gap: 6px 8px; }
   .layout { display: block; padding-block-start: 13px; }
-  nav { position: static; margin-bottom: 14px; }
+  #nav { position: static; margin-bottom: 14px; }
 
   #navtoggle {
     display: flex;
@@ -641,6 +710,8 @@ footer p { margin: 0; }
   .control input[type=range] { height: 36px; }
   .plot { padding: 10px; }
   canvas { height: 234px; }
+  .pager { gap: 8px; }
+  .pager a { gap: 10px; padding: 10px 12px; font-size: 13px; }
 }
 
 @media (max-width: 600px) {
@@ -664,4 +735,6 @@ footer p { margin: 0; }
   .control input[type=range] { appearance: auto; }
   .control input[type=range]::-webkit-slider-thumb { appearance: auto; }
   #groups button[aria-current=true] { outline: 1px solid Highlight; outline-offset: -1px; }
+  /* A canvas keeps its own colours, so its background and legend symbols have to match them. */
+  canvas, .legend svg { forced-color-adjust: none; }
 }

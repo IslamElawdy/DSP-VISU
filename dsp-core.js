@@ -11,6 +11,21 @@ const ctl=(id,label,min,max,step,value)=>({id,label,min,max,step,value});
 const choice=(id,label,options,value)=>({id,label,options,value});
 const series=(name,data,kind="line",color=0)=>({name,data,kind,color});
 const graph=(title,xlabel,ylabel,sets,xlim,ylim)=>({title,xlabel,ylabel,sets,xlim,ylim});
+
+// Derivation steps are written as ONE text per module, with "|" between steps:
+//   "Wähle Breite Δt.|Multipliziere beide.|Integriere den Puls."
+// The same character is the absolute-value bar, so this text has four bars but
+// only ONE step boundary:
+//   "Setze z ein.|Betrag = |Zähler|/|Nenner|, Phase = Argumentdifferenz."
+// Every lesson file and the case study call this one function.
+//
+// Rule: a step is a complete sentence, so a "|" is a step boundary only when it
+// directly follows the full stop (or "!", "?", "؟") that ends the step. A bar
+// anywhere else belongs to an absolute value. Writing rule that follows from
+// this: end every step with a full stop. `node --test` reports a forgotten one.
+function splitSteps(text){
+  return text.split(/(?<=[.!?؟])\|/u);
+}
 function dft(x){return range(x.length,m=>{let re=0,im=0;for(let k=0;k<x.length;k++){let a=tau*m*k/x.length;re+=x[k]*cos(a);im-=x[k]*sin(a)}return [re,im]})}
 function fft(x){if(x.length===1)return [[x[0],0]];let e=fft(x.filter((_,i)=>i%2===0)),o=fft(x.filter((_,i)=>i%2===1)),out=[];for(let k=0;k<e.length;k++){let a=-tau*k/x.length,r=o[k][0]*cos(a)-o[k][1]*sin(a),j=o[k][0]*sin(a)+o[k][1]*cos(a);out[k]=[e[k][0]+r,e[k][1]+j];out[k+e.length]=[e[k][0]-r,e[k][1]-j]}return out}
 function convolve(x,h){return range(x.length+h.length-1,k=>sum(x.map((v,i)=>v*(h[k-i]??0))))}

@@ -1695,5 +1695,9 @@ const labels={
   "Amplitude [V]": {
     "en": "Amplitude [V]",
     "ar": "السعة [V]"
+  },
+  "Overlap-Add": {
+    "en": "Overlap-add",
+    "ar": "التداخل والجمع"
   }
 };

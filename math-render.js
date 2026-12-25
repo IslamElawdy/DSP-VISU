@@ -81,7 +81,7 @@ function showModel(container,i,lang){
  container.replaceChildren(...formulaModels[i].map(source=>{
   const line=document.createElement("div");line.className="equation";line.append(makeMath(source,true));return line;
  }));
- if(mathNotes[i]){let note=document.createElement("p");note.className="math-note";note.dir=lang==="ar"?"rtl":"ltr";note.textContent=mathNotes[i][lang];container.append(note)}
+ if(mathNotes[i]){let note=document.createElement("p");note.className="math-note";note.dir=isRightToLeft(lang)?"rtl":"ltr";showSentence(note,mathNotes[i][lang],isRightToLeft(lang));container.append(note)}
 }
 /* Conservative inline formatting: recognize simple mathematical tokens;
    preserve the wording and do not infer ambiguous fraction grouping. */
@@ -98,15 +98,69 @@ function inlineSource(s){
  .replace(/\b(sin|cos|tan|sinc|exp|ln|log|round)\b/g,(v)=>["sinc","round"].includes(v)?"\\operatorname{"+v+"}":"\\"+v);
 }
 const inlinePattern=/(?<![\p{L}\d])(?:[A-Za-zΑ-ωΔφ][A-Za-zΑ-ωΔφ0-9]*_[A-Za-z0-9]+|[A-Za-zΑ-ωΔφ][⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏᵐʲᵗᵃᴺᴹᴰᴵᴬ₀₁₂₃₄₅₆₇₈₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤₓ]+|(?:sin|cos|tan|sinc|exp|ln|log|round|[A-Za-zΑ-ωΔφ])\([^()\n]{1,35}\)|[A-Za-zΑ-ωΔφ]\[[^\]\n]{1,25}\])(?![\p{L}\d])/gu;
-const inlineExact={"T_A=1/f_A":"T_A=\\frac{1}{f_A}","T_A = 1/f_A":"T_A=\\frac{1}{f_A}","T_A=1/24 s":"T_A=\\frac{1}{24}\\operatorname{s}","T=1/f":"T=\\frac{1}{f}","Δx=2/2ᴵ":"Δx=\\frac{2}{2^I}","Δx²/12":"\\frac{Δx^2}{12}","e²/Δx":"\\frac{e^2}{Δx}","A²/2":"\\frac{A^2}{2}","A²/(1−r²)":"\\frac{A^2}{1−r^2}","A sin(πfT)/(πf)":"\\frac{A\\sin(πfT)}{πf}","1/(α+j2πf)":"\\frac{1}{α+j2πf}","−φ/(2πf)":"−\\frac{φ}{2πf}","4/(πn)":"\\frac{4}{πn}","σ/√2":"\\frac{σ}{\\sqrt{2}}","1/(2√2πσ)":"\\frac{1}{2\\sqrt{2}πσ}","1/(4π)":"\\frac{1}{4π}","Ω_B=π/OSR":"Ω_B=\\frac{π}{\\operatorname{OSR}}","Ω_B/π":"\\frac{Ω_B}{π}","2(Ω_B−sinΩ_B)/π":"\\frac{2(Ω_B−\\sin Ω_B)}{π}","Δf=f_A/N":"Δf=\\frac{f_A}{N}","(1−exp(−jΩM))/(1−exp(−jΩ))":"\\frac{1−\\exp(−jΩM)}{1−\\exp(−jΩ)}","1/(1−a/z)":"\\frac{1}{1−a/z}","A=a/(a−b)":"A=\\frac{a}{a−b}","B=−b/(a−b)":"B=−\\frac{b}{a−b}","H=(1−a)/(1−az⁻¹)":"H=\\frac{1−a}{1−az^{−1}}","1/(1+ω′²ᴺ)":"\\frac{1}{1+ω′^{2N}}","1/√2":"\\frac{1}{\\sqrt{2}}","sin(Ω_c n)/(πn)":"\\frac{\\sin(Ω_c n)}{πn}","Ω_c/π":"\\frac{Ω_c}{π}","(2−aT_A)/(2+aT_A)":"\\frac{2−aT_A}{2+aT_A}","ω_a=(2/T_A)tan(Ω/2)":"ω_a=\\frac{2}{T_A}\\tan(\\frac{Ω}{2})","ω′=tan(Ω/2)/tan(Ω_D/2)":"ω′=\\frac{\\tan(Ω/2)}{\\tan(Ω_D/2)}","1/(1+ε²ω′²ᴺ)":"\\frac{1}{1+ε^2ω′^{2N}}","Δ₂=√(1/δ_S²−1)":"Δ_2=\\sqrt{\\frac{1}{δ_S^2}−1}","x[2m]=(L+H)/√2":"x[2m]=\\frac{L+H}{\\sqrt{2}}","x[2m+1]=(L−H)/√2":"x[2m+1]=\\frac{L−H}{\\sqrt{2}}","A²cos(Ωκ)/2":"\\frac{A^2}{2}\\cos(Ωκ)","√(I²+Q²)":"\\sqrt{I^2+Q^2}","∂/∂z*=(∂/∂x+j∂/∂y)/2":"\\frac{∂}{∂z^*}=\\frac{1}{2}(\\frac{∂}{∂x}+j\\frac{∂}{∂y})"};
+const inlineExact={"T_A=1/f_A":"T_A=\\frac{1}{f_A}","T_A = 1/f_A":"T_A=\\frac{1}{f_A}","T_A=1/24 s":"T_A=\\frac{1}{24}\\operatorname{s}","T=1/f":"T=\\frac{1}{f}","Δx=2/2ᴵ":"Δx=\\frac{2}{2^I}","Δx²/12":"\\frac{Δx^2}{12}","e²/Δx":"\\frac{e^2}{Δx}","A²/2":"\\frac{A^2}{2}","A²/(1−r²)":"\\frac{A^2}{1−r^2}","A sin(πfT)/(πf)":"\\frac{A\\sin(πfT)}{πf}","1/(α+j2πf)":"\\frac{1}{α+j2πf}","−φ/(2πf)":"−\\frac{φ}{2πf}","4/(πn)":"\\frac{4}{πn}","σ/√2":"\\frac{σ}{\\sqrt{2}}","1/(2√2πσ)":"\\frac{1}{2\\sqrt{2}πσ}","1/(4π)":"\\frac{1}{4π}","Ω_B=π/OSR":"Ω_B=\\frac{π}{\\operatorname{OSR}}","Ω_B/π":"\\frac{Ω_B}{π}","2(Ω_B−sinΩ_B)/π":"\\frac{2(Ω_B−\\sin Ω_B)}{π}","Δf=f_A/N":"Δf=\\frac{f_A}{N}","(1−exp(−jΩM))/(1−exp(−jΩ))":"\\frac{1−\\exp(−jΩM)}{1−\\exp(−jΩ)}","1/(1−a/z)":"\\frac{1}{1−a/z}","A=a/(a−b)":"A=\\frac{a}{a−b}","B=−b/(a−b)":"B=−\\frac{b}{a−b}","H=(1−a)/(1−az⁻¹)":"H=\\frac{1−a}{1−az^{−1}}","1/(1+ω′²ᴺ)":"\\frac{1}{1+ω′^{2N}}","1/√2":"\\frac{1}{\\sqrt{2}}","sin(Ω_c n)/(πn)":"\\frac{\\sin(Ω_c n)}{πn}","Ω_c/π":"\\frac{Ω_c}{π}","(2−aT_A)/(2+aT_A)":"\\frac{2−aT_A}{2+aT_A}","ω_a=(2/T_A)tan(Ω/2)":"ω_a=\\frac{2}{T_A}\\tan(\\frac{Ω}{2})","ω′=tan(Ω/2)/tan(Ω_D/2)":"ω′=\\frac{\\tan(Ω/2)}{\\tan(Ω_D/2)}","1/(1+ε²ω′²ᴺ)":"\\frac{1}{1+ε^2ω′^{2N}}","Δ₂=√(1/δ_S²−1)":"Δ_2=\\sqrt{\\frac{1}{δ_S^2}−1}","x[2m]=(L+H)/√2":"x[2m]=\\frac{L+H}{\\sqrt{2}}","x[2m+1]=(L−H)/√2":"x[2m+1]=\\frac{L−H}{\\sqrt{2}}","A²cos(Ωκ)/2":"\\frac{A^2}{2}\\cos(Ωκ)","√(I²+Q²)":"\\sqrt{I^2+Q^2}","∂/∂z*=(∂/∂x+j∂/∂y)/2":"\\frac{∂}{∂z^*}=\\frac{1}{2}(\\frac{∂}{∂x}+j\\frac{∂}{∂y})","sinc(f_gT_A)":"\\operatorname{sinc}(f_gT_A)"};
 const exactKeys=Object.keys(inlineExact).sort((a,b)=>b.length-a.length);
 const exactEsc=s=>Array.from(s,ch=>"\\^$.*+?()[]{}|".includes(ch)?"\\"+ch:ch).join("");
 const combinedInline=new RegExp(exactKeys.map(s=>exactEsc(s)).join("|")+"|"+inlinePattern.source,"gu");
-function showInline(container,source){
- let end=0;
- for(const match of source.matchAll(combinedInline)){
-  let raw=match[0],start=match.index;container.append(document.createTextNode(source.slice(end,start)));
-  try{container.append(makeMath(inlineExact[raw]??inlineSource(raw)))}catch{container.append(document.createTextNode(raw))}
-  end=start+raw.length;
- }container.append(document.createTextNode(source.slice(end)));
+// Shows a sentence with its formulas as MathML. rightToLeft is the direction of
+// the page around it; left out, the letters of the sentence decide.
+function showInline(container, source, rightToLeft) {
+  // Matched against the whole sentence, never against one island: whether a
+  // letter starts a formula also depends on the character before it.
+  const formulas = Array.from(source.matchAll(combinedInline), match => [match.index, match.index + match[0].length]);
+
+  appendWithIslands(container, source, islandsAroundFormulas(ltrIslands(source, rightToLeft), formulas), (from, to) => {
+    const isInPart = ([start, stop]) => from <= start && stop <= to;
+    const nodes = [];
+    let end = from;
+    for (const [start, stop] of formulas.filter(isInPart)) {
+      nodes.push(document.createTextNode(source.slice(end, start)), inlineFormula(source.slice(start, stop)));
+      end = stop;
+    }
+    return [...nodes, document.createTextNode(source.slice(end, to))];
+  });
+}
+
+// Shows a sentence as it is written, without looking for formulas.
+function showSentence(container, text, rightToLeft) {
+  appendWithIslands(container, text, ltrIslands(text, rightToLeft), (from, to) => [document.createTextNode(text.slice(from, to))]);
+}
+
+// A formula the parser cannot read stays as written.
+function inlineFormula(raw) {
+  try {
+    return makeMath(inlineExact[raw] ?? inlineSource(raw));
+  } catch {
+    return document.createTextNode(raw);
+  }
+}
+
+// Appends a text part by part, each left-to-right island in a <bdi> of its own so
+// that the browser cannot reorder what is inside (see text-direction.js).
+// createNodes returns the nodes for the text between two positions.
+function appendWithIslands(container, text, islands, createNodes) {
+  let end = 0;
+  for (const [from, to] of islands) {
+    const island = document.createElement("bdi");
+    island.dir = "ltr";
+    // A formula at the edge of an island has an empty text beside it.
+    island.append(...createNodes(from, to).filter(node => node.textContent !== ""));
+    container.append(...createNodes(end, from), island);
+    end = to;
+  }
+  container.append(...createNodes(end, text.length));
+}
+
+// A formula is never taken apart. In a sentence with islands it counts as one
+// itself, and whatever overlaps becomes one island: so an island grows around a
+// formula that crosses its edge, for example one with an Arabic word in brackets.
+function islandsAroundFormulas(islands, formulas) {
+  if (!islands.length) return [];
+  const joined = [];
+  for (const [from, to] of [...islands, ...formulas].sort((a, b) => a[0] - b[0])) {
+    const previous = joined.at(-1);
+    if (previous && from < previous[1]) previous[1] = Math.max(previous[1], to);
+    else joined.push([from, to]);
+  }
+  return joined;
 }

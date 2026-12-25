@@ -3,8 +3,8 @@ function extendConnected(modules,translations,formulaModels){
  const C=ctl,Q=choice,S=series,G=graph,R=range,P=points;
  const tr=(de,en,ar)=>({de,en,ar});
  function add(ch,t,intro,steps,exp,controls,eq,run,diagram){
-  const m={ch,title:t.de,intro:intro.de,steps:steps.de.split("|"),experiment:exp.de,controls,run,diagram};
-  modules.push(m);translations.push(Object.fromEntries(["en","ar"].map(l=>[l,{title:t[l],intro:intro[l],steps:steps[l].split("|"),experiment:exp[l]}])));formulaModels.push(eq);
+  const m={ch,title:t.de,intro:intro.de,steps:splitSteps(steps.de),experiment:exp.de,controls,run,diagram};
+  modules.push(m);translations.push(Object.fromEntries(["en","ar"].map(l=>[l,{title:t[l],intro:intro[l],steps:splitSteps(steps[l]),experiment:exp[l]}])));formulaModels.push(eq);
  }
  const stem=(n,x,c=0)=>S(n,x.map((v,k)=>[k,v]),"stem",c);
  const seqplot=(t,s)=>G(t,"k","Amplitude",s);

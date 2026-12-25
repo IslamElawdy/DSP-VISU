@@ -8,9 +8,14 @@
   <title>DSP-VISU | Interactive Digital Signal Processing</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <script>
-    try {
-      if (localStorage.getItem("dsp-visu-theme") === "dark") document.documentElement.dataset.theme = "dark";
-    } catch {}
+    // Before the stylesheet, so that the page never flashes in the wrong theme:
+    // the reader's own choice wins, otherwise the system decides.
+    {
+      let theme;
+      try { theme = localStorage.getItem("dsp-visu-theme"); } catch {}
+      if (theme !== "dark" && theme !== "light") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+    }
   </script>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -46,7 +51,8 @@
         <div id="navcontent">
           <h2 id="navtitle"></h2>
           <div class="nav-search">
-            <input id="search" type="search" autocomplete="off">
+            <input id="search" type="search" autocomplete="off" aria-keyshortcuts="/">
+            <kbd aria-hidden="true">/</kbd>
           </div>
           <div id="groups"></div>
           <p id="status" aria-live="polite"></p>
@@ -75,6 +81,7 @@
           <h3 id="experimenttitle"></h3>
           <p id="experiment"></p>
         </section>
+        <nav class="pager" id="pager"></nav>
       </main>
     </div>
 
@@ -97,12 +104,15 @@
   <script src="locales-b.js"></script>
   <script src="locales-labels.js"></script>
   <script src="math-models.js"></script>
+  <script src="text-direction.js"></script>
   <script src="math-render.js"></script>
   <script src="lessons-connected.js"></script>
   <script src="connected-diagrams.js"></script>
   <script src="lessons-analysis.js"></script>
   <script src="analysis-diagrams.js"></script>
   <script src="case-study.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="plot-core.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

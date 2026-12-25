@@ -668,7 +668,8 @@ const localeA=[
         "For a right-sided sequence, Σ(a/z)ᵏ converges when abs(a/z)<1.",
         "Sum the geometric series to 1/(1−a/z).",
         "For a left-sided sequence use x[k]=−aᵏ for k≤−1 and sum positive powers of z/a.",
-        "The rational function is identical, but the ROC differs. The DTFT requires the unit circle in the ROC."
+        "The rational function is identical, but the ROC differs. The DTFT requires the unit circle in the ROC.",
+        "For a simple pole, the partial-fraction (residue) method yields this elementary sequence."
       ],
       "experiment": "Switch sides and inspect radius one."
     },
@@ -679,7 +680,8 @@ const localeA=[
         "للمتتالية اليمنى يتقارب Σ(a/z)ᵏ عندما abs(a/z)<1.",
         "مجموع المتسلسلة الهندسية 1/(1−a/z).",
         "للمتتالية اليسرى استخدم x[k]=−aᵏ عندما k≤−1 واجمع قوى z/a الموجبة.",
-        "الدالة نفسها لكن منطقة التقارب تختلف؛ يتطلب DTFT وجود دائرة الوحدة فيها."
+        "الدالة نفسها لكن منطقة التقارب تختلف؛ يتطلب DTFT وجود دائرة الوحدة فيها.",
+        "عند قطب بسيط تعطي طريقة الكسور الجزئية (الرواسب) هذه المتتالية الأولية."
       ],
       "experiment": "بدّل الاتجاه وافحص نصف القطر واحد."
     }
